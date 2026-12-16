@@ -3,7 +3,7 @@
 Site estático (HTML + CSS, sem build): página inicial e 6 páginas de nicho.
 
 ```
-index.html          página inicial
+index.html          página inicial (sem tabela de preços: cada proposta é feita sob medida)
 saude.html          advocacia.html   restaurantes.html
 beleza.html         imobiliarias.html  servicos.html
 assets/             logos (SVG) e favicon
@@ -11,9 +11,8 @@ assets/             logos (SVG) e favicon
 
 ## Antes de publicar
 
-1. **Marcadores:** procure por `[` e preencha: `[PREÇO]`, `[Nº]`, `[PRAZO DE RESPOSTA]`.
-2. **Imagens de exemplo:** nas páginas de nicho, os blocos com `data-imagem` são espaços para capturas de tela. Troque cada um por `<img src="assets/arquivo.webp" alt="..." style="width:100%;border-radius:14px">`, ou apague a seção "Exemplo" enquanto não tiver um projeto daquele nicho.
-3. **WhatsApp:** já configurado com 55 11 98373-9047. Para trocar, procure `5511983739047` nos arquivos.
+1. **Imagens de exemplo:** nas páginas de nicho, os blocos com `data-imagem` são espaços para capturas de tela. Troque cada um por `<img src="assets/arquivo.webp" alt="..." style="width:100%;border-radius:14px">`, ou apague a seção "Exemplo" enquanto não tiver um projeto daquele nicho.
+2. **WhatsApp:** já configurado com 55 11 98373-9047. Para trocar, procure `5511983739047` nos arquivos.
 
 ## Publicar
 
