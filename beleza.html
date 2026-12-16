@@ -7,7 +7,10 @@
 <meta name="description" content="Seu trabalho em destaque, a lista de serviços com preço e a cliente marcando horário pelo WhatsApp, até de madrugada.">
 <meta property="og:title" content="JF Studio — Sites para salões, barbearias e estética">
 <meta property="og:description" content="Seu trabalho em destaque, a lista de serviços com preço e a cliente marcando horário pelo WhatsApp, até de madrugada.">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/jf-simbolo.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro";document.documentElement.dataset.theme=t})();</script>
+<link rel="stylesheet" href="assets/tema.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -27,11 +30,12 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 <header style="border-bottom: 1px solid #D9D2C5">
 <div style="max-width: 1120px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="index.html" aria-label="JF Studio, página inicial"><img src="assets/jf-studio-assinatura.svg" alt="JF Studio" style="height: 36px; display: block"></a>
+<a href="index.html" aria-label="JF Studio, página inicial"><img class="logo-claro" src="assets/jf-studio-assinatura.svg" alt="JF Studio" style="height: 36px; display: block"><img class="logo-escuro" src="assets/jf-studio-assinatura-negativa.svg" alt="JF Studio" style="height: 36px"></a>
 <nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px; font-weight: 500">
 <a href="index.html" style="color: #15171C; text-decoration: none">Todos os nichos</a>
 <a href="#recursos" style="color: #15171C; text-decoration: none">O que vem no site</a>
 <a href="#perguntas" style="color: #15171C; text-decoration: none">Perguntas</a>
+<button type="button" class="tema-toggle" aria-label="Tema escuro" aria-pressed="false" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 1px solid #8A8376; border-radius: 14px; color: #15171C; cursor: pointer"><svg class="icone-lua" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><svg class="icone-sol" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
 <a href="https://wa.me/5511983739047" target="_blank" rel="noopener" class="btn btn-tinta" style="background: #15171C; color: #F7F4EE; text-decoration: none; padding: 10px 18px; border-radius: 14px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Falar no WhatsApp</a>
 </nav>
 </div>
@@ -126,6 +130,16 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </footer>
 </div>
 <script>
+// Tema claro/escuro: começa pelo do sistema e lembra a escolha da pessoa
+const raiz = document.documentElement;
+const botaoTema = document.querySelector('.tema-toggle');
+function aplicarTema(t) { raiz.dataset.theme = t; if (botaoTema) botaoTema.setAttribute('aria-pressed', String(t === 'escuro')); }
+aplicarTema(raiz.dataset.theme || 'claro');
+if (botaoTema) botaoTema.addEventListener('click', () => {
+  const t = raiz.dataset.theme === 'escuro' ? 'claro' : 'escuro';
+  aplicarTema(t);
+  try { localStorage.setItem('tema', t); } catch (e) {}
+});
 // Número do WhatsApp com DDI e DDD, só dígitos
 const WHATSAPP = "5511983739047";
 const form = document.querySelector('form[data-orcamento]');

@@ -1,0 +1,36 @@
+/* JF Studio — tema escuro. As cores claras ficam no estilo de cada elemento; aqui só as trocas do escuro. */
+:root { color-scheme: light; }
+[data-theme="escuro"] { color-scheme: dark; }
+.logo-escuro, .icone-sol { display: none !important; }
+[data-theme="escuro"] .logo-claro, [data-theme="escuro"] .icone-lua { display: none !important; }
+[data-theme="escuro"] .logo-escuro, [data-theme="escuro"] .icone-sol { display: block !important; }
+[data-theme="escuro"] .btn-tinta:hover { background-color: #FFFFFF !important; color: #121318 !important; }
+[data-theme="escuro"] .btn-marca:hover { background-color: #FF8462 !important; }
+[data-theme="escuro"] .card-link:hover { border-color: #A5A8B1 !important; }
+[data-theme="escuro"] a:focus-visible, [data-theme="escuro"] button:focus-visible, [data-theme="escuro"] input:focus-visible, [data-theme="escuro"] select:focus-visible, [data-theme="escuro"] textarea:focus-visible, [data-theme="escuro"] summary:focus-visible { outline-color: #4CC2B8; }
+.tema-toggle { transition: border-color 150ms; }
+.tema-toggle:hover { border-color: #15171C !important; }
+[data-theme="escuro"] .tema-toggle:hover { border-color: #F2EEE7 !important; }
+@media (prefers-reduced-motion: reduce) { .tema-toggle { transition: none; } }
+[data-theme="escuro"][style*="background: #F7F4EE" i], [data-theme="escuro"] [style*="background: #F7F4EE" i] { background-color: #121318 !important }
+[data-theme="escuro"][style*="background: #ECE6DB" i], [data-theme="escuro"] [style*="background: #ECE6DB" i] { background-color: #1D1F26 !important }
+[data-theme="escuro"][style*="background: #FFFFFF" i], [data-theme="escuro"] [style*="background: #FFFFFF" i] { background-color: #24262E !important }
+[data-theme="escuro"][style*="background: #D9D2C5" i], [data-theme="escuro"] [style*="background: #D9D2C5" i] { background-color: #3A3D47 !important }
+[data-theme="escuro"][style*="background: #8A8376" i], [data-theme="escuro"] [style*="background: #8A8376" i] { background-color: #6B6F7A !important }
+[data-theme="escuro"][style*="background: #0F5C57" i], [data-theme="escuro"] [style*="background: #0F5C57" i] { background-color: #4CC2B8 !important }
+[data-theme="escuro"][style*="background: #F0532D" i], [data-theme="escuro"] [style*="background: #F0532D" i] { background-color: #FF6A45 !important; color: #15171C !important }
+section[data-theme="escuro"][style*="background: #15171C" i], [data-theme="escuro"] section[style*="background: #15171C" i], footer[data-theme="escuro"][style*="background: #15171C" i], [data-theme="escuro"] footer[style*="background: #15171C" i] { background-color: #0B0C0F !important }
+a[data-theme="escuro"][style*="background: #15171C" i], [data-theme="escuro"] a[style*="background: #15171C" i], button[data-theme="escuro"][style*="background: #15171C" i], [data-theme="escuro"] button[style*="background: #15171C" i], div[data-theme="escuro"][style*="background: #15171C" i], [data-theme="escuro"] div[style*="background: #15171C" i] { background-color: #F2EEE7 !important }
+div[data-theme="escuro"][style*="background: #F2EEE7" i], [data-theme="escuro"] div[style*="background: #F2EEE7" i] { background-color: #15171C !important }
+[data-theme="escuro"][style*="color: #15171C" i], [data-theme="escuro"] [style*="color: #15171C" i] { color: #F2EEE7 !important }
+[data-theme="escuro"][style*="color: #F7F4EE" i], [data-theme="escuro"] [style*="color: #F7F4EE" i] { color: #121318 !important }
+[data-theme="escuro"][style*="color: #575B64" i], [data-theme="escuro"] [style*="color: #575B64" i] { color: #A5A8B1 !important }
+[data-theme="escuro"][style*="color: #B23A1C" i], [data-theme="escuro"] [style*="color: #B23A1C" i] { color: #FF7F5E !important }
+[data-theme="escuro"][style*="color: #0F5C57" i], [data-theme="escuro"] [style*="color: #0F5C57" i] { color: #4CC2B8 !important }
+[data-theme="escuro"] [style*="background: #F0532D" i] [style*="color: #15171C" i], [data-theme="escuro"] [style*="background: #F0532D" i][style*="color: #15171C" i] { color: #15171C !important }
+[data-theme="escuro"] [style*="background: #F0532D" i] form { color: #F2EEE7 }
+[data-theme="escuro"][style*="solid #D9D2C5" i], [data-theme="escuro"] [style*="solid #D9D2C5" i] { border-color: #33363F !important }
+[data-theme="escuro"][style*="solid #8A8376" i], [data-theme="escuro"] [style*="solid #8A8376" i] { border-color: #6B6F7A !important }
+[data-theme="escuro"][style*="solid #15171C" i], [data-theme="escuro"] [style*="solid #15171C" i] { border-color: #F2EEE7 !important }
+[data-theme="escuro"] [style*="background: #F0532D" i] form [style*="color: #15171C" i] { color: #F2EEE7 !important; }
+[data-theme="escuro"] form input, [data-theme="escuro"] form select, [data-theme="escuro"] form textarea { background: #24262E; color: #F2EEE7; }
