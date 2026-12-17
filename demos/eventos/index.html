@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota Digital 2027 · Demonstração JF Studio</title>
+<meta name="description" content="Demonstração de site para evento criado pela JF Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/jf-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.demo-faixa{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:#15171C;color:#F2EEE7;font:500 13px/1.4 'DM Sans',system-ui,sans-serif}
+.demo-faixa a{color:#F2EEE7}.demo-links{display:flex;gap:16px;align-items:center}
+.demo-faixa .demo-cta{background:#F0532D;color:#15171C;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:#15171C;color:#F2EEE7;padding:16px 20px;border-radius:14px;font:15px/1.5 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo-aviso[hidden]{display:none}.demo-aviso a{color:#FF7F5E;font-weight:700}
+*:focus-visible{outline:3px solid #2B7FFF;outline-offset:2px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#160E2E;--card:#21173F;--ink:#F4F1FF;--muted:#B9B0D9;--lime:#C8F542;--pink:#FF6FB5;--line:#3A2F63}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Space Grotesk',system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--lime)}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:500;font-size:15px}
+nav.menu a:not(.btn){color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px/1 'Space Grotesk';border:0;cursor:pointer;text-decoration:none}
+.btn-l{background:var(--lime);color:#160E2E}.btn-l:hover{background:#D7FF66}
+.btn-o{border:1.5px solid #6F63A0;color:var(--ink);background:transparent}
+.hero{position:relative;padding:56px 0 72px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,14,46,.4),var(--bg) 95%)}
+.hero .wrap{position:relative;z-index:1}
+.data{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.data span{border:1px solid #6F63A0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;background:rgba(22,14,46,.6)}
+h1{font-size:clamp(48px,9vw,140px);line-height:.88;letter-spacing:-.05em;margin:0 0 24px;font-weight:700;text-transform:uppercase}
+h1 span{color:var(--lime)}
+.lead{font-size:21px;color:var(--muted);max-width:620px;margin:0 0 32px}
+.contagem{display:grid;grid-template-columns:repeat(4,minmax(0,110px));gap:12px;margin-top:44px}
+.contagem div{background:rgba(33,23,63,.85);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center}
+.contagem b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--lime)}
+.contagem small{font-size:13px;color:var(--muted)}
+.letreiro{background:var(--lime);color:#160E2E;overflow:hidden;white-space:nowrap;font-weight:700;font-size:22px;padding:14px 0;text-transform:uppercase}
+.letreiro div{display:inline-block;animation:corre 30s linear infinite}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:96px 0}
+h2.t{font-size:clamp(34px,5vw,64px);line-height:.95;letter-spacing:-.04em;margin:0 0 14px;font-weight:700;text-transform:uppercase}
+.sub{color:var(--muted);max-width:620px;margin:0 0 40px;font-size:18px}
+.tabs{display:flex;gap:8px;margin-bottom:24px}
+.tabs button{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 20px;font:700 15px 'Space Grotesk';cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);color:#160E2E;border-color:var(--lime)}
+.prog li{list-style:none;display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.prog ul{margin:0;padding:0;border-top:1px solid var(--line)}
+.prog time{font-size:22px;font-weight:700;color:var(--lime)}
+.prog h3{margin:0;font-size:21px;letter-spacing:-.01em}.prog p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.prog .tipo{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.pales{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.pal{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.pal .av{aspect-ratio:1/1;border-radius:18px;display:grid;place-items:center;font-size:54px;font-weight:700;color:#160E2E;margin-bottom:16px}
+.pal h3{margin:0;font-size:20px}.pal p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.lotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.lote{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.lote.dest{background:var(--lime);color:#160E2E;border-color:var(--lime)}
+.lote.dest p,.lote.dest li{color:#2E2553}
+.lote h3{margin:0;font-size:22px}.lote .preco{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.lote p{margin:0;color:var(--muted)}
+.lote ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.lote .btn{margin-top:auto}
+.lote.dest .btn{background:#160E2E;color:var(--lime)}
+.esgotado{opacity:.55}
+.local{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mapa{border-radius:28px;min-height:320px;background:radial-gradient(circle at 55% 45%,var(--pink) 0 10px,transparent 11px),repeating-linear-gradient(0deg,#2A2050 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,#2A2050 0 1px,transparent 1px 36px),var(--card);border:1px solid var(--line)}
+.info{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px}
+.info dl{margin:0;display:grid;gap:16px}.info dt{font-size:14px;color:var(--muted)}.info dd{margin:2px 0 0;font-weight:500}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:860px){.local{grid-template-columns:1fr}.prog li{grid-template-columns:80px 1fr}.prog .tipo{display:none}.contagem{grid-template-columns:repeat(4,1fr)}.contagem b{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="demo-faixa" role="note">
+<span><strong>Site de demonstração</strong> criado pela JF Studio. Marca, pessoas e dados são fictícios.</span>
+<span class="demo-links"><a href="../../eventos.html">Sites para eventos</a><a class="demo-cta" href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20eventos%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um assim</a></span>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#">Rota<b>/</b>Digital 27</a>
+<nav class="menu" aria-label="Principal"><a href="#programacao">Programação</a><a href="#palestrantes">Palestrantes</a><a href="#local">Local</a><a class="btn btn-l" href="#ingressos">Garantir ingresso</a></nav>
+</div></header>
+<main>
+<section class="hero">
+<img src="../../assets/eventos.webp" alt="">
+<div class="wrap">
+<div class="data"><span>15 e 16 de abril de 2027</span><span>São Paulo · Centro de Eventos Exemplo</span><span>1.200 vagas</span></div>
+<h1>Rota <span>Digital</span> 2027</h1>
+<p class="lead">Dois dias de palestras, oficinas e mentorias para quem quer levar o seu negócio para a internet. Sem jargão, com muita prática.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-l" href="#ingressos">Garantir ingresso</a><a class="btn btn-o" href="#programacao">Ver programação</a></div>
+<div class="contagem" aria-live="off" aria-label="Contagem regressiva para o evento">
+<div><b id="cd-d">--</b><small>dias</small></div><div><b id="cd-h">--</b><small>horas</small></div><div><b id="cd-m">--</b><small>minutos</small></div><div><b id="cd-s">--</b><small>segundos</small></div>
+</div>
+</div>
+</section>
+<div class="letreiro" aria-hidden="true"><div> ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias ✦ Marketing ✦ Vendas ✦ Automação ✦ Networking ✦ Oficinas ✦ Mentorias</div></div>
+
+<section id="programacao"><div class="wrap">
+<h2 class="t">Programação</h2>
+<p class="sub">Atualizada pelo próprio organizador até a véspera.</p>
+<div class="tabs" role="tablist" aria-label="Dias do evento"><button type="button" role="tab" aria-selected="true" data-aba="0">Dia 1 · 15/abr</button><button type="button" role="tab" aria-selected="false" data-aba="1">Dia 2 · 16/abr</button></div>
+<div class="prog" role="tabpanel" data-painel="0"><ul><li><time>09:00</time><div><h3>Credenciamento e café</h3><p>Retire seu crachá e conheça os expositores</p></div><span class="tipo">Geral</span></li><li><time>10:00</time><div><h3>Abertura: o pequeno negócio na internet</h3><p>Ana Prado</p></div><span class="tipo">Palco principal</span></li><li><time>11:30</time><div><h3>Vendas pelo WhatsApp sem perder a mão</h3><p>Caio Neri</p></div><span class="tipo">Palestra</span></li><li><time>14:00</time><div><h3>Oficina: fotos de produto com o celular</h3><p>Bia Torres</p></div><span class="tipo">Oficina</span></li></ul></div><div class="prog" role="tabpanel" data-painel="1" hidden><ul><li><time>09:30</time><div><h3>Automação para quem não é programador</h3><p>Davi Lopes</p></div><span class="tipo">Palestra</span></li><li><time>11:00</time><div><h3>Painel: marcas locais que viraram referência</h3><p>Convidados</p></div><span class="tipo">Palco principal</span></li><li><time>14:30</time><div><h3>Mentorias rápidas de 15 minutos</h3><p>Equipe do evento</p></div><span class="tipo">Mentoria</span></li><li><time>17:00</time><div><h3>Encerramento e networking</h3><p>Todos</p></div><span class="tipo">Geral</span></li></ul></div>
+</div></section>
+
+<section id="palestrantes" style="padding-top:0"><div class="wrap">
+<h2 class="t">Palestrantes</h2>
+<p class="sub">Pessoas fictícias, só para a demonstração.</p>
+<div class="pales"><article class="pal"><div class="av" style="background:#C8F542" aria-hidden="true">AP</div><h3>Ana Prado</h3><p>Estrategista digital</p></article><article class="pal"><div class="av" style="background:#FF6FB5" aria-hidden="true">CN</div><h3>Caio Neri</h3><p>Especialista em vendas</p></article><article class="pal"><div class="av" style="background:#7FD4FF" aria-hidden="true">BT</div><h3>Bia Torres</h3><p>Fotógrafa de produto</p></article><article class="pal"><div class="av" style="background:#FFB86B" aria-hidden="true">DL</div><h3>Davi Lopes</h3><p>Automação e dados</p></article></div>
+</div></section>
+
+<section id="ingressos" style="padding-top:0"><div class="wrap">
+<h2 class="t">Ingressos</h2>
+<p class="sub">Valores de exemplo. A virada de lote acontece sozinha na data marcada.</p>
+<div class="lotes">
+<article class="lote esgotado"><h3>1º lote</h3><div class="preco">R$ 97</div><p>Esgotado</p><ul><li>Acesso aos 2 dias</li><li>Certificado</li></ul><button class="btn btn-o" type="button" disabled>Esgotado</button></article>
+<article class="lote dest"><h3>2º lote · atual</h3><div class="preco">R$ 147</div><p>Até 28 de fevereiro ou enquanto durar</p><ul><li>Acesso aos 2 dias</li><li>Oficinas práticas</li><li>Certificado</li></ul><button class="btn" type="button" data-demo="Demonstração: o botão levaria para a página de pagamento ou para a plataforma de ingressos do evento.">Comprar agora</button></article>
+<article class="lote"><h3>VIP</h3><div class="preco">R$ 397</div><p>Para quem quer aproveitar tudo</p><ul><li>Lugar reservado na frente</li><li>Mentoria individual</li><li>Almoço com palestrantes</li></ul><button class="btn btn-o" type="button" data-demo="Demonstração: o ingresso VIP abriria a compra com as vantagens já descritas.">Quero o VIP</button></article>
+</div>
+</div></section>
+
+<section id="local" style="padding-top:0"><div class="wrap">
+<h2 class="t">Local</h2>
+<div class="local">
+<div class="mapa" role="img" aria-label="Mapa ilustrativo do local do evento"></div>
+<div class="info"><dl>
+<div><dt>Endereço</dt><dd>Centro de Eventos Exemplo · Av. Exemplo, 1000 · São Paulo</dd></div>
+<div><dt>Como chegar</dt><dd>Metrô Estação Exemplo, a 5 minutos a pé</dd></div>
+<div><dt>Estacionamento</dt><dd>No local, com desconto para participantes</dd></div>
+<div><dt>Acessibilidade</dt><dd>Rampas, elevadores e intérprete de Libras no palco principal</dd></div>
+</dl></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Rota Digital 2027 · evento fictício</span><span>Site de demonstração JF Studio</span></div></footer>
+
+<div class="demo-aviso" id="demo-aviso" role="status" hidden></div>
+<script>
+(function(){
+  var aviso = document.getElementById('demo-aviso'), t;
+  function mostrar(txt){
+    aviso.innerHTML = txt + ' <a href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20eventos%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>';
+    aviso.hidden = false; clearTimeout(t); t = setTimeout(function(){ aviso.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(el){
+    var ev = el.tagName === 'FORM' ? 'submit' : 'click';
+    el.addEventListener(ev, function(e){ e.preventDefault(); mostrar(el.getAttribute('data-demo')); });
+  });
+  window.demoAviso = mostrar;
+})();
+</script>
+<script>
+(function(){
+  var alvo = new Date('2027-04-15T09:00:00-03:00').getTime();
+  var reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+  function dois(n){ return String(n).padStart(2, '0'); }
+  function tique(){
+    var r = Math.max(0, alvo - Date.now());
+    document.getElementById('cd-d').textContent = Math.floor(r / 864e5);
+    document.getElementById('cd-h').textContent = dois(Math.floor(r / 36e5) % 24);
+    document.getElementById('cd-m').textContent = dois(Math.floor(r / 6e4) % 60);
+    document.getElementById('cd-s').textContent = reduzir.matches ? '--' : dois(Math.floor(r / 1e3) % 60);
+  }
+  tique(); setInterval(tique, 1000);
+  document.querySelectorAll('[role=tab]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('[role=tab]').forEach(function(x){ x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-painel]').forEach(function(p){ p.hidden = p.getAttribute('data-painel') !== b.getAttribute('data-aba'); });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moraes & Vidal Advocacia · Demonstração JF Studio</title>
+<meta name="description" content="Demonstração de site para escritório de advocacia criado pela JF Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/jf-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.demo-faixa{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:#15171C;color:#F2EEE7;font:500 13px/1.4 'DM Sans',system-ui,sans-serif}
+.demo-faixa a{color:#F2EEE7}.demo-links{display:flex;gap:16px;align-items:center}
+.demo-faixa .demo-cta{background:#F0532D;color:#15171C;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:#15171C;color:#F2EEE7;padding:16px 20px;border-radius:14px;font:15px/1.5 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo-aviso[hidden]{display:none}.demo-aviso a{color:#FF7F5E;font-weight:700}
+*:focus-visible{outline:3px solid #2B7FFF;outline-offset:2px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#F5F1E8;--paper:#FBF9F4;--ink:#16202E;--muted:#4D5563;--gold:#7A5B2E;--line:#DCD3C2;--navy:#16202E}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Source Sans 3',system-ui,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Fraunces',Georgia,serif}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.logo{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo small{display:block;font:600 11px/1 'Source Sans 3';letter-spacing:.2em;color:var(--gold);margin-top:4px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;font-weight:600;font-size:15px}
+nav.menu a:not(.btn){color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font:700 15px/1 'Source Sans 3';border:0;cursor:pointer;text-decoration:none;border-radius:4px}
+.btn-p{background:var(--navy);color:#F5F1E8}.btn-p:hover{background:#26344A}
+.btn-s{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.hero{padding:88px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.03em;margin:18px 0 24px}
+h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:20px;color:var(--muted);max-width:600px;margin:0 0 32px}
+.hero img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.85)}
+.legenda{font-size:13px;color:var(--muted);margin-top:10px}
+.areas{border-top:1px solid var(--line)}
+.area{display:grid;grid-template-columns:80px 1fr 1.4fr 40px;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:padding .2s}
+.area:hover{padding-left:10px}
+.area .n{font-family:'Fraunces',serif;color:var(--gold);font-size:22px}
+.area h3{font-family:"Fraunces",serif;font-weight:500;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.area p{margin:0;color:var(--muted)}
+.area .seta{font-size:24px;color:var(--gold)}
+section{padding:96px 0}
+h2.t{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(34px,4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 48px;font-size:18px}
+.escuro{background:var(--navy);color:#E9E4D8}
+.escuro h2.t{color:#FBF9F4}.escuro .sub{color:#B9BFCA}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+.passos li{list-style:none}.passos ol{padding:0;margin:0;display:contents}
+.passos .n{font-family:'Fraunces',serif;font-size:56px;line-height:1;color:#C9A56B}
+.passos h3{font-size:20px;margin:12px 0 8px;color:#FBF9F4}.passos p{margin:0;color:#B9BFCA}
+.equipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.pessoa .ret{aspect-ratio:4/3;background:#E8E0CF;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:56px;color:var(--gold);margin-bottom:18px}
+.pessoa h3{font-family:'Fraunces',serif;font-weight:500;font-size:24px;margin:0}.pessoa p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.artigos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.artigos article{background:var(--paper);border:1px solid var(--line);padding:28px}
+.artigos .tag{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.artigos h3{font-family:'Fraunces',serif;font-weight:500;font-size:23px;line-height:1.2;margin:12px 0 10px}
+.artigos p{margin:0;color:var(--muted);font-size:15px}
+.contato{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+form.f{display:grid;gap:16px;background:var(--paper);border:1px solid var(--line);padding:36px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #9C9483;border-radius:4px;background:#fff;color:var(--ink)}
+.nota{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:860px){.hero .wrap,.contato{grid-template-columns:1fr}.area{grid-template-columns:48px 1fr;}.area p{grid-column:2}.area .seta{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-faixa" role="note">
+<span><strong>Site de demonstração</strong> criado pela JF Studio. Marca, pessoas e dados são fictícios.</span>
+<span class="demo-links"><a href="../../advocacia.html">Sites para advogados</a><a class="demo-cta" href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20advogados%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um assim</a></span>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#">Moraes &amp; Vidal<small>ADVOCACIA</small></a>
+<nav class="menu" aria-label="Principal"><a href="#areas">Áreas de atuação</a><a href="#equipe">Equipe</a><a href="#artigos">Artigos</a><a class="btn btn-p" href="#contato">Agendar conversa</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<span class="eyebrow">Escritório em São Paulo · desde 2014</span>
+<h1>Direito explicado em <em>português claro</em>.</h1>
+<p class="lead">Atendemos pessoas e pequenas empresas em família, trabalho, consumo e negócios. Você entende cada passo antes de decidir qualquer coisa.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-p" href="#contato">Agendar primeira conversa</a><a class="btn btn-s" href="#areas">Ver áreas de atuação</a></div>
+</div>
+<figure style="margin:0"><img src="../../assets/advocacia.webp" alt="Advogada analisando documentos em sua mesa"><figcaption class="legenda">Atendimento presencial e por videochamada.</figcaption></figure>
+</div></section>
+
+<section id="areas" style="padding-top:24px"><div class="wrap">
+<h2 class="t">Áreas de atuação</h2>
+<p class="sub">Cada área tem sua própria página no site, escrita para quem está passando pela situação agora, e não para outros advogados.</p>
+<div class="areas"><a class="area" href="#contato"><span class="n">01</span><h3>Família e sucessões</h3><p>Divórcio, guarda, pensão, inventário e testamento, com escuta antes de qualquer processo.</p><span class="seta" aria-hidden="true">→</span></a><a class="area" href="#contato"><span class="n">02</span><h3>Trabalhista</h3><p>Rescisão, horas extras e acordos, para empregados e pequenas empresas.</p><span class="seta" aria-hidden="true">→</span></a><a class="area" href="#contato"><span class="n">03</span><h3>Consumidor</h3><p>Cobranças indevidas, voos cancelados, produtos com defeito e negativação.</p><span class="seta" aria-hidden="true">→</span></a><a class="area" href="#contato"><span class="n">04</span><h3>Empresarial</h3><p>Contratos, abertura de empresa e prevenção de conflitos entre sócios.</p><span class="seta" aria-hidden="true">→</span></a><a class="area" href="#contato"><span class="n">05</span><h3>Imobiliário</h3><p>Compra e venda, aluguel, usucapião e regularização de imóveis.</p><span class="seta" aria-hidden="true">→</span></a></div>
+</div></section>
+
+<section class="escuro"><div class="wrap">
+<h2 class="t">Como funciona a primeira conversa</h2>
+<p class="sub">Sem juridiquês e sem compromisso de contratar.</p>
+<div class="passos">
+<div><div class="n">01</div><h3>Você conta o caso</h3><p>Pelo formulário ou pelo WhatsApp, com o assunto já escolhido.</p></div>
+<div><div class="n">02</div><h3>Conversa de 30 minutos</h3><p>Presencial ou por vídeo, para entender o problema e os documentos.</p></div>
+<div><div class="n">03</div><h3>Proposta por escrito</h3><p>Caminhos possíveis, prazos estimados e honorários, antes de qualquer assinatura.</p></div>
+</div>
+</div></section>
+
+<section id="equipe"><div class="wrap">
+<h2 class="t">Equipe</h2>
+<p class="sub">Advogados com inscrição na OAB e áreas definidas.</p>
+<div class="equipe">
+<div class="pessoa"><div class="ret" aria-hidden="true">LM</div><h3>Luísa Moraes</h3><p>Família e sucessões · OAB/SP 000.000</p></div>
+<div class="pessoa"><div class="ret" aria-hidden="true">RV</div><h3>Rafael Vidal</h3><p>Empresarial e trabalhista · OAB/SP 000.000</p></div>
+<div class="pessoa"><div class="ret" aria-hidden="true">TS</div><h3>Tiago Souza</h3><p>Consumidor e imobiliário · OAB/SP 000.000</p></div>
+</div>
+</div></section>
+
+<section id="artigos" style="background:var(--paper)"><div class="wrap">
+<h2 class="t">Artigos</h2>
+<p class="sub">Respostas curtas para dúvidas que chegam toda semana. É assim que o escritório aparece no Google.</p>
+<div class="artigos">
+<article><span class="tag">Família</span><h3>Divórcio em cartório: quando é possível?</h3><p>Os requisitos, os documentos e quanto tempo leva, em 4 minutos de leitura.</p></article>
+<article><span class="tag">Consumidor</span><h3>Voo cancelado: quais são os seus direitos</h3><p>O que a companhia aérea precisa oferecer e quando cabe indenização.</p></article>
+<article><span class="tag">Trabalhista</span><h3>Fui demitido: o que conferir na rescisão</h3><p>Um checklist simples para não deixar nenhum valor para trás.</p></article>
+</div>
+</div></section>
+
+<section id="contato"><div class="wrap contato">
+<div>
+<h2 class="t">Conte o seu caso</h2>
+<p class="sub" style="margin-bottom:24px">Respondemos em até 1 dia útil. As informações enviadas são tratadas com sigilo.</p>
+<p class="nota">Rua Exemplo, 456, 8º andar · Jardins, São Paulo<br>Segunda a sexta, 9h às 18h</p>
+</div>
+<form class="f" data-demo="Demonstração: em um site real, o caso chegaria organizado por assunto no WhatsApp ou no e-mail do escritório.">
+<label>Nome<input type="text" name="nome" autocomplete="name"></label>
+<label>WhatsApp<input type="tel" name="tel" autocomplete="tel"></label>
+<label>Assunto<select name="assunto"><option>Família e sucessões</option><option>Trabalhista</option><option>Consumidor</option><option>Empresarial</option><option>Imobiliário</option></select></label>
+<label>Resumo do caso<textarea name="msg" rows="4"></textarea></label>
+<button class="btn btn-p" type="submit">Enviar</button>
+<p class="nota" style="margin:0">Este site tem caráter informativo e não promete resultados, conforme o Código de Ética da OAB.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Moraes &amp; Vidal Advocacia · escritório fictício · OAB/SP 00.000</span><span>Site de demonstração JF Studio</span></div></footer>
+
+<div class="demo-aviso" id="demo-aviso" role="status" hidden></div>
+<script>
+(function(){
+  var aviso = document.getElementById('demo-aviso'), t;
+  function mostrar(txt){
+    aviso.innerHTML = txt + ' <a href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20advogados%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>';
+    aviso.hidden = false; clearTimeout(t); t = setTimeout(function(){ aviso.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(el){
+    var ev = el.tagName === 'FORM' ? 'submit' : 'click';
+    el.addEventListener(ev, function(e){ e.preventDefault(); mostrar(el.getAttribute('data-demo')); });
+  });
+  window.demoAviso = mostrar;
+})();
+</script>
+
+</body>
+</html>

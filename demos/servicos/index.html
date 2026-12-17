@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obra Certa Reformas · Demonstração JF Studio</title>
+<meta name="description" content="Demonstração de site para prestador de serviços criado pela JF Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/jf-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.demo-faixa{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:#15171C;color:#F2EEE7;font:500 13px/1.4 'DM Sans',system-ui,sans-serif}
+.demo-faixa a{color:#F2EEE7}.demo-links{display:flex;gap:16px;align-items:center}
+.demo-faixa .demo-cta{background:#F0532D;color:#15171C;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:#15171C;color:#F2EEE7;padding:16px 20px;border-radius:14px;font:15px/1.5 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo-aviso[hidden]{display:none}.demo-aviso a{color:#FF7F5E;font-weight:700}
+*:focus-visible{outline:3px solid #2B7FFF;outline-offset:2px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#F1EFEA;--paper:#FFFFFF;--ink:#1C1B19;--muted:#55524C;--yellow:#F4B400;--line:#D8D4CB}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Archivo',system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.logo{font:900 24px/1 'Archivo';letter-spacing:-.02em;color:#fff;text-decoration:none;text-transform:uppercase}
+.logo span{background:var(--yellow);color:var(--ink);padding:2px 6px;margin-left:4px}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:600;font-size:15px}
+nav.menu a:not(.btn){color:#fff;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;font:800 15px/1 'Archivo';text-transform:uppercase;letter-spacing:.02em;border:0;cursor:pointer;text-decoration:none;border-radius:6px}
+.btn-y{background:var(--yellow);color:var(--ink)}.btn-y:hover{background:#FFC72C}
+.btn-o{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:620px}
+.hero .txt{padding:72px 48px 72px max(24px,calc((100vw - 1200px)/2 + 24px));display:flex;flex-direction:column;justify-content:center}
+.faixa-y{display:inline-block;background:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;margin-bottom:22px;align-self:flex-start}
+h1{font:900 clamp(44px,6.4vw,92px)/.92 'Archivo';letter-spacing:-.04em;text-transform:uppercase;margin:0 0 24px}
+.lead{font-size:19px;color:var(--muted);max-width:520px;margin:0 0 32px}
+.hero img{width:100%;height:100%;object-fit:cover}
+.garantias{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;font-weight:700;font-size:15px}
+.garantias span::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;background:var(--ink);color:var(--yellow);margin-right:8px;font-size:13px}
+.urgente{background:var(--yellow)}
+.urgente .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px;font-weight:800;font-size:20px}
+.urgente .btn{background:var(--ink);color:#fff}
+section{padding:96px 0}
+h2.t{font:900 clamp(32px,4.2vw,56px)/.95 'Archivo';letter-spacing:-.03em;text-transform:uppercase;margin:0 0 14px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 44px;font-size:18px}
+.servs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.servs article{background:var(--paper);padding:32px;transition:background .2s}
+.servs article:hover{background:#FFF8E1}
+.servs .n{font:900 15px 'Archivo';color:var(--muted)}
+.servs h3{font:800 24px/1.1 'Archivo';margin:14px 0 8px;text-transform:uppercase;letter-spacing:-.01em}
+.servs p{margin:0;color:var(--muted);font-size:15px}
+.servs .preco{display:block;margin-top:16px;font-weight:800}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:p}
+.passos div{border-top:6px solid var(--ink);padding-top:20px}
+.passos div::before{counter-increment:p;content:"0" counter(p);font:900 44px 'Archivo';color:var(--yellow);-webkit-text-stroke:1.5px var(--ink)}
+.passos h3{margin:8px 0 6px;font-size:20px}.passos p{margin:0;color:var(--muted);font-size:15px}
+.area{display:flex;flex-wrap:wrap;gap:10px}
+.area span{background:var(--paper);border:2px solid var(--ink);padding:8px 14px;font-weight:700;font-size:15px}
+.orc{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+form.f{background:var(--paper);border:2px solid var(--ink);padding:36px;display:grid;gap:16px;box-shadow:10px 10px 0 var(--yellow)}
+label{display:grid;gap:6px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{font:400 16px 'Archivo';padding:12px 14px;border:2px solid #8E897F;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0;border-radius:4px}
+.lin{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dep{display:grid;gap:16px}
+.dep blockquote{margin:0;background:var(--paper);padding:24px;border-left:6px solid var(--yellow)}
+.dep p{margin:0 0 10px}.dep cite{font-style:normal;font-weight:700;font-size:14px;color:var(--muted)}
+footer{background:var(--ink);color:#BDB8AE;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:900px){.hero,.orc{grid-template-columns:1fr}.hero .txt{padding:48px 24px}.hero img{height:320px}.lin{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo-faixa" role="note">
+<span><strong>Site de demonstração</strong> criado pela JF Studio. Marca, pessoas e dados são fictícios.</span>
+<span class="demo-links"><a href="../../servicos.html">Sites para prestadores de serviço</a><a class="demo-cta" href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20prestadores%20de%20servi%C3%A7o%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um assim</a></span>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#">Obra<span>Certa</span></a>
+<nav class="menu" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#area">Onde atendemos</a><a class="btn btn-y" href="#orcamento">Pedir orçamento</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="txt">
+<span class="faixa-y">Orçamento em até 24 horas</span>
+<h1>Reforma sem dor de cabeça.</h1>
+<p class="lead">Pedreiros, eletricistas, encanadores e pintores com equipe própria. Preço fechado antes de começar e obra entregue no prazo combinado.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-y" href="#orcamento">Pedir orçamento grátis</a><a class="btn btn-o" href="#servicos">Ver serviços</a></div>
+<div class="garantias"><span>Garantia de 1 ano</span><span>Nota fiscal</span><span>Limpeza no final</span></div>
+</div>
+<img src="../../assets/servicos.webp" alt="Pedreiro assentando tijolos em uma obra">
+</div>
+<div class="urgente"><div class="wrap"><span>Vazamento ou curto-circuito? Atendimento no mesmo dia.</span><a class="btn" href="#" data-demo="Demonstração: o botão de urgência abriria o WhatsApp da empresa com a mensagem 'Preciso de atendimento urgente'.">Chamar agora</a></div></div>
+
+<section id="servicos"><div class="wrap">
+<h2 class="t">O que a gente faz</h2>
+<p class="sub">Cada serviço com uma explicação simples e uma referência de preço. Valores de exemplo.</p>
+<div class="servs"><article><span class="n">01</span><h3>Reformas completas</h3><p>Banheiro, cozinha ou apartamento inteiro, com cronograma por escrito.</p><span class="preco">a partir de R$ 8.000</span></article><article><span class="n">02</span><h3>Alvenaria e acabamento</h3><p>Paredes, contrapiso, reboco e assentamento de piso.</p><span class="preco">orçamento por m²</span></article><article><span class="n">03</span><h3>Elétrica</h3><p>Troca de fiação, quadro de disjuntores e instalação de chuveiro.</p><span class="preco">visita técnica R$ 90</span></article><article><span class="n">04</span><h3>Hidráulica</h3><p>Vazamentos, troca de registros e desentupimento.</p><span class="preco">visita técnica R$ 90</span></article><article><span class="n">05</span><h3>Pintura</h3><p>Interna e externa, com proteção de móveis e limpeza no final.</p><span class="preco">a partir de R$ 25/m²</span></article><article><span class="n">06</span><h3>Pequenos reparos</h3><p>Instalação de prateleiras, cortinas, luminárias e afins.</p><span class="preco">por hora de serviço</span></article></div>
+</div></section>
+
+<section id="como" style="background:var(--paper)"><div class="wrap">
+<h2 class="t">Como funciona</h2>
+<p class="sub">Do pedido à entrega, você sabe o que acontece em cada etapa.</p>
+<div class="passos">
+<div><h3>Você descreve o serviço</h3><p>Pelo formulário, com fotos se quiser.</p></div>
+<div><h3>Visita e orçamento</h3><p>Medimos no local e enviamos o preço fechado.</p></div>
+<div><h3>Obra com cronograma</h3><p>Atualizações pelo WhatsApp a cada etapa.</p></div>
+<div><h3>Entrega e garantia</h3><p>Vistoria final, limpeza e 1 ano de garantia.</p></div>
+</div>
+</div></section>
+
+<section id="area"><div class="wrap">
+<h2 class="t">Onde atendemos</h2>
+<p class="sub">Zona Oeste e Centro de São Paulo. Listar os bairros ajuda a empresa a aparecer nas buscas da região.</p>
+<div class="area"><span>Lapa</span><span>Perdizes</span><span>Pompeia</span><span>Pinheiros</span><span>Butantã</span><span>Barra Funda</span><span>Santa Cecília</span><span>Vila Leopoldina</span></div>
+</div></section>
+
+<section id="orcamento" style="padding-top:0"><div class="wrap orc">
+<div>
+<h2 class="t">Peça seu orçamento</h2>
+<p class="sub" style="margin-bottom:28px">Resposta em até 24 horas úteis, sem compromisso.</p>
+<div class="dep">
+<blockquote><p>“Reformaram o banheiro em 9 dias, como estava no cronograma. Deixaram tudo limpo.”</p><cite>Cliente de exemplo · Perdizes</cite></blockquote>
+<blockquote><p>“Chamei por um vazamento às 8h e às 11h já estava resolvido.”</p><cite>Cliente de exemplo · Lapa</cite></blockquote>
+</div>
+</div>
+<form class="f" data-demo="Demonstração: o pedido chegaria organizado numa planilha e no WhatsApp da empresa, com tipo de serviço e bairro.">
+<div class="lin"><label>Nome<input type="text" name="nome" autocomplete="name"></label><label>WhatsApp<input type="tel" name="tel" autocomplete="tel"></label></div>
+<div class="lin"><label>Serviço<select name="servico"><option>Reforma completa</option><option>Alvenaria e acabamento</option><option>Elétrica</option><option>Hidráulica</option><option>Pintura</option><option>Pequenos reparos</option></select></label><label>Bairro<input type="text" name="bairro"></label></div>
+<label>O que precisa ser feito?<textarea name="msg" rows="4"></textarea></label>
+<button class="btn btn-y" type="submit">Enviar pedido</button>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Obra Certa Reformas · empresa fictícia · CNPJ 00.000.000/0001-00</span><span>Site de demonstração JF Studio</span></div></footer>
+
+<div class="demo-aviso" id="demo-aviso" role="status" hidden></div>
+<script>
+(function(){
+  var aviso = document.getElementById('demo-aviso'), t;
+  function mostrar(txt){
+    aviso.innerHTML = txt + ' <a href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20prestadores%20de%20servi%C3%A7o%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>';
+    aviso.hidden = false; clearTimeout(t); t = setTimeout(function(){ aviso.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(el){
+    var ev = el.tagName === 'FORM' ? 'submit' : 'click';
+    el.addEventListener(ev, function(e){ e.preventDefault(); mostrar(el.getAttribute('data-demo')); });
+  });
+  window.demoAviso = mostrar;
+})();
+</script>
+
+</body>
+</html>

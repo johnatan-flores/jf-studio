@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Lume Imóveis · Demonstração JF Studio</title>
+<meta name="description" content="Demonstração de site para imobiliária criado pela JF Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/jf-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.demo-faixa{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:#15171C;color:#F2EEE7;font:500 13px/1.4 'DM Sans',system-ui,sans-serif}
+.demo-faixa a{color:#F2EEE7}.demo-links{display:flex;gap:16px;align-items:center}
+.demo-faixa .demo-cta{background:#F0532D;color:#15171C;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:#15171C;color:#F2EEE7;padding:16px 20px;border-radius:14px;font:15px/1.5 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo-aviso[hidden]{display:none}.demo-aviso a{color:#FF7F5E;font-weight:700}
+*:focus-visible{outline:3px solid #2B7FFF;outline-offset:2px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#FFFFFF;--soft:#F3F4EF;--ink:#1D211B;--muted:#596056;--olive:#3F5E33;--line:#E1E4DB}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Sora',system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{font-weight:700;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px 8px 2px 8px;background:var(--olive)}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:600;font-size:14px}
+nav.menu a:not(.btn){color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:700 14px/1 'Sora';border:0;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--olive);color:#fff}.btn-p:hover{background:#314A27}
+.btn-s{border:1.5px solid #8C9387;color:var(--ink);background:#fff}
+.hero{position:relative;margin:0 24px;border-radius:28px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,18,.2) 0%,rgba(20,24,18,.55) 45%,rgba(20,24,18,.8))}
+.hero .conteudo{position:relative;z-index:1;padding:48px;width:100%;box-sizing:border-box}
+h1{color:#fff;font-size:clamp(38px,5.6vw,72px);line-height:1;letter-spacing:-.04em;margin:0 0 28px;max-width:760px;font-weight:700}
+.busca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;background:#fff;border-radius:18px;padding:12px;max-width:980px}
+.busca label{display:grid;gap:2px;font-size:12px;font-weight:700;color:var(--muted);padding:4px 10px}
+.busca select{font:600 15px 'Sora';border:0;background:transparent;color:var(--ink);padding:4px 0;cursor:pointer}
+section{padding:88px 0}
+h2.t{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px;font-weight:700}
+.sub{color:var(--muted);max-width:620px;margin:0 0 36px}
+.topo-lista{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.contagem{font-weight:700;color:var(--olive)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:22px}
+.imovel{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;transition:box-shadow .2s}
+.imovel:hover{box-shadow:0 14px 34px rgba(29,33,27,.12)}
+.imovel .ft{aspect-ratio:16/10;background:url(../../assets/imobiliarias.webp) center/240% auto no-repeat;position:relative}
+.imovel .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.imovel .corpo{padding:20px}
+.imovel .preco{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.imovel h3{font-size:16px;margin:4px 0 2px}.imovel p{margin:0;color:var(--muted);font-size:14px}
+.carac{display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.vazio{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:20px}
+.bairros{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.bairros article{background:var(--soft);border-radius:20px;padding:24px}
+.bairros h3{margin:0 0 4px;font-size:18px}.bairros p{margin:0;color:var(--muted);font-size:14px}
+.bairros b{display:block;margin-top:14px;color:var(--olive);font-size:14px}
+.duplo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.caixa{border-radius:24px;padding:40px;background:var(--soft)}
+.caixa.escura{background:var(--ink);color:#EEF0EA}.caixa.escura p{color:#C2C8BC}
+.caixa h3{font-size:26px;letter-spacing:-.02em;margin:0 0 10px}.caixa p{margin:0 0 24px;color:var(--muted)}
+.caixa.escura .btn-p{background:#fff;color:var(--ink)}
+.corretor{display:flex;gap:14px;align-items:center;margin-top:8px}
+.corretor .av{width:52px;height:52px;border-radius:50%;background:#C9D6BF;display:grid;place-items:center;font-weight:700;color:var(--olive)}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:900px){.busca{grid-template-columns:1fr 1fr}.busca .btn{grid-column:span 2}.hero .conteudo{padding:24px}.duplo{grid-template-columns:1fr}.hero{margin:0 12px}}
+</style>
+</head>
+<body>
+<div class="demo-faixa" role="note">
+<span><strong>Site de demonstração</strong> criado pela JF Studio. Marca, pessoas e dados são fictícios.</span>
+<span class="demo-links"><a href="../../imobiliarias.html">Sites para imobiliárias</a><a class="demo-cta" href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20imobili%C3%A1rias%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um assim</a></span>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><i aria-hidden="true"></i>Casa Lume</a>
+<nav class="menu" aria-label="Principal"><a href="#imoveis">Imóveis</a><a href="#bairros">Bairros</a><a href="#anunciar">Anunciar</a><a class="btn btn-p" href="#contato">Falar com corretor</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<img src="../../assets/imobiliarias.webp" alt="Sala de estar clara com sofá e janelas amplas">
+<div class="conteudo">
+<h1>O lugar certo começa com a busca certa.</h1>
+<form class="busca" id="busca" aria-label="Buscar imóveis">
+<label>Negócio<select name="negocio"><option value="">Todos</option><option value="venda">Comprar</option><option value="aluguel">Alugar</option></select></label>
+<label>Tipo<select name="tipo"><option value="">Todos</option><option value="apartamento">Apartamento</option><option value="casa">Casa</option></select></label>
+<label>Bairro<select name="bairro"><option value="">Todos</option><option>Pinheiros</option><option>Vila Mariana</option><option>Butantã</option></select></label>
+<label>Quartos<select name="quartos"><option value="0">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<button class="btn btn-p" type="submit">Buscar</button>
+</form>
+</div>
+</div>
+
+<section id="imoveis"><div class="wrap">
+<div class="topo-lista"><div><h2 class="t">Imóveis em destaque</h2><p class="sub" style="margin:0">Use os filtros acima: a lista muda na hora. Imóveis e valores fictícios.</p></div><span class="contagem" id="contagem" aria-live="polite">6 imóveis</span></div>
+<div class="grade" id="grade"><article class="imovel" data-negocio="venda" data-tipo="apartamento" data-bairro="Pinheiros" data-quartos="2"><div class="ft" style="background-position:50% 50%"><span class="tag">Novo</span></div><div class="corpo"><div class="preco">R$ 890.000</div><h3>Apartamento com varanda gourmet</h3><p>Rua Exemplo, Pinheiros</p><div class="carac"><span>2 quartos</span><span>74 m²</span><span>1 vaga</span></div></div></article><article class="imovel" data-negocio="aluguel" data-tipo="apartamento" data-bairro="Vila Mariana" data-quartos="1"><div class="ft" style="background-position:15% 60%"><span class="tag">Mobiliado</span></div><div class="corpo"><div class="preco">R$ 3.200/mês</div><h3>Studio perto do metrô</h3><p>Vila Mariana</p><div class="carac"><span>1 quarto</span><span>38 m²</span><span>0 vagas</span></div></div></article><article class="imovel" data-negocio="venda" data-tipo="casa" data-bairro="Butantã" data-quartos="3"><div class="ft" style="background-position:80% 40%"><span class="tag">Exclusivo</span></div><div class="corpo"><div class="preco">R$ 1.250.000</div><h3>Casa com quintal e churrasqueira</h3><p>Butantã</p><div class="carac"><span>3 quartos</span><span>160 m²</span><span>2 vagas</span></div></div></article><article class="imovel" data-negocio="aluguel" data-tipo="apartamento" data-bairro="Pinheiros" data-quartos="3"><div class="ft" style="background-position:30% 30%"><span class="tag">Pet friendly</span></div><div class="corpo"><div class="preco">R$ 6.500/mês</div><h3>Apartamento amplo e iluminado</h3><p>Pinheiros</p><div class="carac"><span>3 quartos</span><span>112 m²</span><span>2 vagas</span></div></div></article><article class="imovel" data-negocio="venda" data-tipo="apartamento" data-bairro="Vila Mariana" data-quartos="2"><div class="ft" style="background-position:65% 75%"><span class="tag">Reformado</span></div><div class="corpo"><div class="preco">R$ 720.000</div><h3>Dois quartos reformado</h3><p>Vila Mariana</p><div class="carac"><span>2 quartos</span><span>68 m²</span><span>1 vaga</span></div></div></article><article class="imovel" data-negocio="aluguel" data-tipo="casa" data-bairro="Butantã" data-quartos="2"><div class="ft" style="background-position:95% 55%"><span class="tag">Rua sem saída</span></div><div class="corpo"><div class="preco">R$ 4.800/mês</div><h3>Sobrado em rua tranquila</h3><p>Butantã</p><div class="carac"><span>2 quartos</span><span>120 m²</span><span>1 vaga</span></div></div></article></div>
+<p class="vazio" id="vazio" hidden>Nenhum imóvel com esses filtros. Fale com um corretor que buscamos para você.</p>
+</div></section>
+
+<section id="bairros" style="padding-top:0"><div class="wrap">
+<h2 class="t">Guia de bairros</h2>
+<p class="sub">Conteúdo que ajuda quem está pesquisando e faz a imobiliária aparecer no Google.</p>
+<div class="bairros">
+<article><h3>Pinheiros</h3><p>Restaurantes, metrô e vida noturna a pé.</p><b>2 imóveis disponíveis</b></article>
+<article><h3>Vila Mariana</h3><p>Parques, escolas e ruas arborizadas.</p><b>2 imóveis disponíveis</b></article>
+<article><h3>Butantã</h3><p>Casas com quintal perto da universidade.</p><b>2 imóveis disponíveis</b></article>
+</div>
+</div></section>
+
+<section id="anunciar" style="padding-top:0"><div class="wrap duplo" id="contato">
+<div class="caixa escura"><h3>Quer vender ou alugar o seu imóvel?</h3><p>Avaliação gratuita e fotos profissionais. Anunciamos no site e nos portais.</p><a class="btn btn-p" href="#" data-demo="Demonstração: o proprietário preencheria um formulário de captação que cai organizado para a imobiliária.">Anunciar meu imóvel</a></div>
+<div class="caixa"><h3>Fale com um corretor</h3><p>Cada imóvel tem um corretor responsável, que responde direto no WhatsApp.</p>
+<div class="corretor"><div class="av" aria-hidden="true">PA</div><div><b>Paula Andrade</b><br><span style="color:var(--muted);font-size:14px">CRECI 000000-F</span></div></div>
+<a class="btn btn-p" style="margin-top:20px" href="#" data-demo="Demonstração: o botão abriria o WhatsApp da corretora com o código do imóvel na mensagem.">Chamar no WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Casa Lume Imóveis · imobiliária fictícia · CRECI 00000-J</span><span>Site de demonstração JF Studio</span></div></footer>
+
+<div class="demo-aviso" id="demo-aviso" role="status" hidden></div>
+<script>
+(function(){
+  var aviso = document.getElementById('demo-aviso'), t;
+  function mostrar(txt){
+    aviso.innerHTML = txt + ' <a href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20imobili%C3%A1rias%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>';
+    aviso.hidden = false; clearTimeout(t); t = setTimeout(function(){ aviso.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(el){
+    var ev = el.tagName === 'FORM' ? 'submit' : 'click';
+    el.addEventListener(ev, function(e){ e.preventDefault(); mostrar(el.getAttribute('data-demo')); });
+  });
+  window.demoAviso = mostrar;
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById('busca'), cards = document.querySelectorAll('.imovel');
+  function filtrar(){
+    var d = new FormData(f), n = 0;
+    cards.forEach(function(c){
+      var ok = (!d.get('negocio') || c.dataset.negocio === d.get('negocio')) &&
+               (!d.get('tipo') || c.dataset.tipo === d.get('tipo')) &&
+               (!d.get('bairro') || c.dataset.bairro === d.get('bairro')) &&
+               (+c.dataset.quartos >= +d.get('quartos'));
+      c.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('contagem').textContent = n + (n === 1 ? ' imóvel' : ' imóveis');
+    document.getElementById('vazio').hidden = n > 0;
+  }
+  f.addEventListener('change', filtrar);
+  f.addEventListener('submit', function(e){ e.preventDefault(); filtrar(); document.getElementById('imoveis').scrollIntoView(); });
+})();
+</script>
+</body>
+</html>

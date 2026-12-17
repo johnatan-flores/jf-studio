@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte Idiomas · Demonstração JF Studio</title>
+<meta name="description" content="Demonstração de site para escola de idiomas criado pela JF Studio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/jf-simbolo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.demo-faixa{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:#15171C;color:#F2EEE7;font:500 13px/1.4 'DM Sans',system-ui,sans-serif}
+.demo-faixa a{color:#F2EEE7}.demo-links{display:flex;gap:16px;align-items:center}
+.demo-faixa .demo-cta{background:#F0532D;color:#15171C;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px}
+.demo-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:#15171C;color:#F2EEE7;padding:16px 20px;border-radius:14px;font:15px/1.5 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.demo-aviso[hidden]{display:none}.demo-aviso a{color:#FF7F5E;font-weight:700}
+*:focus-visible{outline:3px solid #2B7FFF;outline-offset:2px}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#FBFAF7;--ink:#1A1B3A;--muted:#55577A;--indigo:#3A3FD0;--sun:#FFC83D;--soft:#ECEBFB;--line:#E2E1EF}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Outfit',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{font-weight:800;font-size:23px;color:var(--ink);text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--indigo);box-shadow:10px 0 0 -4px var(--sun)}
+nav.menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:600;font-size:15px}
+nav.menu a:not(.btn){color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:16px;font:700 16px/1 'Outfit';border:0;cursor:pointer;text-decoration:none}
+.btn-p{background:var(--indigo);color:#fff}.btn-p:hover{background:#2D31AE}
+.btn-s{background:var(--sun);color:var(--ink)}
+.hero{padding:48px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+h1{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.04em;margin:20px 0 20px;font-weight:800}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.lead{font-size:20px;color:var(--muted);margin:0 0 30px;max-width:540px}
+.foto{position:relative}
+.foto img{border-radius:32px 32px 32px 120px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.badge{position:absolute;right:-12px;top:28px;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 14px 30px rgba(26,27,58,.14);font-size:14px}
+.badge b{display:block;font-size:26px;color:var(--indigo);letter-spacing:-.02em}
+section{padding:96px 0}
+h2.t{font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sub{color:var(--muted);max-width:620px;margin:0 0 44px;font-size:18px}
+.cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.curso{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.curso .tag{align-self:flex-start;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--indigo)}
+.curso h3{margin:0;font-size:26px;letter-spacing:-.02em}.curso p{margin:0;color:var(--muted)}
+.curso ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.curso li::before{content:"●";color:var(--sun);margin-right:8px}
+.curso .valor{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.curso .valor span{font-size:28px;letter-spacing:-.02em;color:var(--indigo)}
+.aluno{background:var(--ink);color:#E6E6F7;border-radius:36px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.aluno h2.t{color:#fff}.aluno .sub{color:#B9BAD8}
+.app{background:#fff;color:var(--ink);border-radius:24px;padding:24px}
+.app header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.app header b{font-size:18px}.app header span{font-size:13px;color:var(--muted)}
+.mod{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mod .c{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--indigo)}
+.mod.ok .c{background:var(--indigo);color:#fff}
+.mod h4{margin:0;font-size:15px}.mod small{color:var(--muted)}
+.barra{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--sun)}
+.mod button{border:0;background:var(--sun);color:var(--ink);font:700 13px 'Outfit';padding:8px 12px;border-radius:10px;cursor:pointer}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.met div{background:var(--soft);border-radius:24px;padding:26px}
+.met b{font-size:36px;color:var(--indigo);letter-spacing:-.03em;display:block}
+.met p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.mat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+form.f{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:32px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select{font:400 16px 'Outfit';padding:12px 14px;border:1.5px solid #9C9DBA;border-radius:12px;background:#fff;color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--muted)}
+footer{padding:40px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+@media (max-width:900px){.hero .wrap,.aluno,.mat{grid-template-columns:1fr}.aluno{padding:32px}.badge{right:12px}}
+</style>
+</head>
+<body>
+<div class="demo-faixa" role="note">
+<span><strong>Site de demonstração</strong> criado pela JF Studio. Marca, pessoas e dados são fictícios.</span>
+<span class="demo-links"><a href="../../educacao.html">Sites para escolas e cursos</a><a class="demo-cta" href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20escolas%20e%20cursos%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um assim</a></span>
+</div>
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#"><i aria-hidden="true"></i>Ponte Idiomas</a>
+<nav class="menu" aria-label="Principal"><a href="#cursos">Cursos</a><a href="#aluno">Área do aluno</a><a href="#perguntas">Dúvidas</a><a class="btn btn-p" href="#matricula">Matricule-se</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<span class="selo">Matrículas abertas · turmas de fevereiro</span>
+<h1>Fale inglês de verdade, <u>no seu ritmo</u>.</h1>
+<p class="lead">Aulas ao vivo em turmas de até 8 alunos, área do aluno com tudo organizado e professores que respondem no WhatsApp.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-p" href="#matricula">Agendar aula experimental</a><a class="btn btn-s" href="#cursos">Ver cursos</a></div>
+</div>
+<div class="foto"><img src="../../assets/educacao.webp" alt="Professor apresentando conteúdo para uma turma com notebooks"><div class="badge"><b>8</b>alunos por turma, no máximo</div></div>
+</div></section>
+
+<section id="cursos" style="padding-top:0"><div class="wrap">
+<h2 class="t">Escolha o seu curso</h2>
+<p class="sub">Carga horária, formato e valor à vista. Valores de exemplo.</p>
+<div class="cursos">
+<article class="curso"><span class="tag">Adultos</span><h3>Inglês essencial</h3><p>Do básico à conversação, com foco no dia a dia e no trabalho.</p><ul><li>2 aulas ao vivo por semana</li><li>Material digital incluso</li><li>Certificado por nível</li></ul><div class="valor"><span>R$ 289</span>/mês</div></article>
+<article class="curso"><span class="tag">Adolescentes</span><h3>Inglês teens</h3><p>Turmas de 12 a 17 anos, com jogos, séries e projetos em grupo.</p><ul><li>2 aulas por semana</li><li>Relatório mensal aos pais</li><li>Preparação para provas</li></ul><div class="valor"><span>R$ 249</span>/mês</div></article>
+<article class="curso"><span class="tag">Online</span><h3>Espanhol flex</h3><p>Aulas gravadas e encontros ao vivo quinzenais para praticar.</p><ul><li>Estude quando quiser</li><li>Plantão de dúvidas</li><li>Acesso por 12 meses</li></ul><div class="valor"><span>R$ 149</span>/mês</div></article>
+</div>
+</div></section>
+
+<section id="aluno" style="padding-top:0"><div class="wrap">
+<div class="aluno">
+<div><h2 class="t">Tudo do curso num só lugar</h2><p class="sub" style="margin:0">Aulas, materiais, tarefas e avisos na área do aluno, com acesso por login. O progresso fica salvo e os pais acompanham.</p></div>
+<div class="app" role="img" aria-label="Exemplo da área do aluno com módulos e progresso">
+<header><b>Inglês essencial · Nível 2</b><span>Olá, Aluno Exemplo</span></header>
+<div class="mod ok"><span class="c">✓</span><div><h4>Módulo 1 · Apresentações</h4><div class="barra"><i style="width:100%"></i></div></div><small>100%</small></div>
+<div class="mod ok"><span class="c">✓</span><div><h4>Módulo 2 · Rotina e trabalho</h4><div class="barra"><i style="width:100%"></i></div></div><small>100%</small></div>
+<div class="mod"><span class="c">3</span><div><h4>Módulo 3 · Viagens</h4><div class="barra"><i style="width:45%"></i></div></div><button type="button" data-demo="Demonstração: o aluno continuaria a aula de onde parou, com vídeo, exercícios e material para baixar.">Continuar</button></div>
+<div class="mod"><span class="c">4</span><div><h4>Módulo 4 · Reuniões</h4><div class="barra"><i style="width:0"></i></div></div><small>Em breve</small></div>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2 class="t">Por que funciona</h2>
+<p class="sub">Números de exemplo para mostrar como o site destaca resultados.</p>
+<div class="met">
+<div><b>8</b><p>alunos por turma, para todo mundo falar na aula.</p></div>
+<div><b>15 min</b><p>de prática de conversação em toda aula.</p></div>
+<div><b>24h</b><p>para o professor responder dúvidas no WhatsApp.</p></div>
+</div>
+</div></section>
+
+<section id="matricula" style="background:var(--soft)"><div class="wrap mat">
+<div>
+<h2 class="t">Agende uma aula experimental</h2>
+<p class="sub" style="margin-bottom:24px">Gratuita, ao vivo e sem compromisso. A matrícula pode ser feita on-line depois.</p>
+<div id="perguntas">
+<details><summary>Preciso saber alguma coisa de inglês?</summary><p>Não. Um teste rápido indica a turma certa para você.</p></details>
+<details><summary>E se eu perder uma aula?</summary><p>A gravação fica na área do aluno e você pode repor em outra turma.</p></details>
+<details><summary>Tem desconto para irmãos?</summary><p>Sim, 10% para o segundo aluno da família.</p></details>
+</div>
+</div>
+<form class="f" data-demo="Demonstração: a inscrição cairia numa planilha e o aluno receberia a confirmação da aula pelo WhatsApp.">
+<label>Nome do aluno<input type="text" name="nome" autocomplete="name"></label>
+<label>WhatsApp<input type="tel" name="tel" autocomplete="tel"></label>
+<label>Curso de interesse<select name="curso"><option>Inglês essencial</option><option>Inglês teens</option><option>Espanhol flex</option></select></label>
+<label>Melhor período<select name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option><option>Sábado</option></select></label>
+<button class="btn btn-p" type="submit">Quero minha aula grátis</button>
+<small style="color:var(--muted)">Para alunos menores de idade, a inscrição é feita pelo responsável.</small>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Ponte Idiomas · escola fictícia</span><span>Site de demonstração JF Studio</span></div></footer>
+
+<div class="demo-aviso" id="demo-aviso" role="status" hidden></div>
+<script>
+(function(){
+  var aviso = document.getElementById('demo-aviso'), t;
+  function mostrar(txt){
+    aviso.innerHTML = txt + ' <a href="https://wa.me/5511983739047?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20de%20site%20para%20escolas%20e%20cursos%20e%20quero%20um%20assim%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site assim</a>';
+    aviso.hidden = false; clearTimeout(t); t = setTimeout(function(){ aviso.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(el){
+    var ev = el.tagName === 'FORM' ? 'submit' : 'click';
+    el.addEventListener(ev, function(e){ e.preventDefault(); mostrar(el.getAttribute('data-demo')); });
+  });
+  window.demoAviso = mostrar;
+})();
+</script>
+
+</body>
+</html>
