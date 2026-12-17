@@ -6,6 +6,7 @@ Site estático (HTML + CSS, sem build): página inicial e 6 páginas de nicho.
 index.html          página inicial (sem tabela de preços: cada proposta é feita sob medida)
 saude.html          advocacia.html   restaurantes.html
 beleza.html         imobiliarias.html  servicos.html
+educacao.html       eventos.html
 assets/             logos (SVG) e favicon
 ```
 
