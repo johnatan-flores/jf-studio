@@ -128,13 +128,13 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 44px; line-height: 48px; font-weight: 700; letter-spacing: -0.015em; max-width: 680px">Projetos que já saíram do papel</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<img style="width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; display: block; min-width: 0; object-fit: contain" src="assets/kaminari-sushi.webp" alt="Página inicial do site Kaminari Sushi" loading="lazy">
+<video class="video-projeto" src="assets/kaminari-sushi.mp4" poster="assets/kaminari-sushi-capa.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Navegação pelo site Kaminari Sushi: cardápio, valores do rodízio e delivery" style="width: 100%; aspect-ratio: 32 / 15; border-radius: 14px; display: block; min-width: 0; object-fit: cover; background: #1D1F26"></video>
 <p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; color: #FF7F5E">RESTAURANTE</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 34px; font-weight: 700">Kaminari Sushi</h3>
 <p style="margin: 0; color: #A5A8B1">Site de restaurante com cardápio, fotos dos pratos e pedido direto pelo WhatsApp.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<img style="width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; display: block; min-width: 0; object-fit: contain" src="assets/loja-virtual.webp" alt="Catálogo de produtos da Loja Virtual" loading="lazy">
+<video class="video-projeto" src="assets/loja-virtual.mp4" poster="assets/loja-virtual-capa.webp" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Demonstração da Loja Virtual: produto, carrinho, pagamento e painel do administrador" style="width: 100%; aspect-ratio: 32 / 15; border-radius: 14px; display: block; min-width: 0; object-fit: cover; background: #1D1F26"></video>
 <p style="margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; color: #FF7F5E">E-COMMERCE</p>
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 28px; line-height: 34px; font-weight: 700">Loja Virtual</h3>
 <p style="margin: 0; color: #A5A8B1">Loja completa com catálogo, carrinho, pedidos e painel de administração, no ar em produção.</p>
@@ -209,6 +209,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </footer>
 </div>
 <script>
+// Vídeos dos projetos: quem pediu menos movimento no sistema vê o vídeo parado, com controles
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.video-projeto').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+}
 // Tema claro/escuro: começa pelo do sistema e lembra a escolha da pessoa
 const raiz = document.documentElement;
 const botaoTema = document.querySelector('.tema-toggle');

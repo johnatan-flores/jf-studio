@@ -130,6 +130,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </footer>
 </div>
 <script>
+// Vídeos dos projetos: quem pediu menos movimento no sistema vê o vídeo parado, com controles
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.video-projeto').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+}
 // Tema claro/escuro: começa pelo do sistema e lembra a escolha da pessoa
 const raiz = document.documentElement;
 const botaoTema = document.querySelector('.tema-toggle');
