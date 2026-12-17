@@ -1,38 +1,38 @@
 # JF Studio — site
 
-Site estático (HTML + CSS, sem build): página inicial e 6 páginas de nicho.
+Site da **JF Studio**: sites e plataformas para pequenos negócios de qualquer nicho.
+No ar em **[johnatanflores.com.br/jf-studio](https://johnatanflores.com.br/jf-studio/)** · Instagram [@jfstudio.br](https://www.instagram.com/jfstudio.br/)
+
+Site estático (HTML + CSS, sem build), com tema claro e escuro, publicado pelo GitHub Pages.
+
+## O que tem aqui
 
 ```
-index.html          página inicial (sem tabela de preços: cada proposta é feita sob medida)
-saude.html          advocacia.html   restaurantes.html
-beleza.html         imobiliarias.html  servicos.html
-educacao.html       eventos.html
-assets/             logos (SVG) e favicon
+index.html            página inicial: serviços, nichos, projetos, tecnologias,
+                      como funciona, quem faz, perguntas e contato
+saude.html            advocacia.html     restaurantes.html   beleza.html
+imobiliarias.html     servicos.html      educacao.html       eventos.html
+                      → uma página por nicho, cada uma com a sua demonstração
+demos/                7 sites de demonstração (marcas e dados fictícios, fora do Google)
+assets/               logos, fotos, vídeos dos projetos, tema escuro e imagem de compartilhamento
+sitemap.xml           mapa do site enviado ao Google Search Console
 ```
 
-## Antes de publicar
+## Detalhes técnicos
 
-1. **Imagens de exemplo:** nas páginas de nicho, os blocos com `data-imagem` são espaços para capturas de tela. Troque cada um por `<img src="assets/arquivo.webp" alt="..." style="width:100%;border-radius:14px">`, ou apague a seção "Exemplo" enquanto não tiver um projeto daquele nicho.
-2. **WhatsApp:** já configurado com 55 11 98373-9047. Para trocar, procure `5511983739047` nos arquivos.
+- **Sem servidor:** o formulário de contato monta a mensagem com nome, nicho e pedido e abre a conversa no WhatsApp. Nenhum dado fica guardado no site.
+- **SEO:** título e descrição por página, endereço canônico, prévia de compartilhamento (Open Graph) e dados da empresa (schema.org) na página inicial.
+- **Demos:** marcadas com `noindex` e com um aviso de "site de demonstração" no topo.
+- **Acessibilidade:** contraste conferido nos dois temas, foco visível no teclado e vídeos que respeitam a preferência por menos movimento.
+- **WhatsApp:** 55 11 98373-9047. Para trocar, procure `5511983739047` nos arquivos.
 
-## Publicar
-
-**GitHub Pages:** crie um repositório (ex.: `jf-studio`), envie os arquivos para a branch `main` e ative em *Settings › Pages › Deploy from a branch › main / root*.
+## Publicar uma alteração
 
 ```powershell
 cd C:\dev\jf-studio
-git init
 git add .
-git commit -m "Site JF Studio"
-git branch -M main
-git remote add origin https://github.com/johnatan-flores/jf-studio.git
-git push -u origin main
+git commit -m "Descreva a alteração"
+git push
 ```
 
-**Vercel:** *Add New › Project*, importe o repositório e clique em *Deploy* (não precisa configurar nada).
-
-**Domínio próprio:** depois de comprar (Registro.br para `.com.br`), aponte o DNS para o GitHub Pages ou a Vercel seguindo as instruções de domínio de cada um.
-
-## O formulário
-
-Não há servidor: ao enviar, o formulário monta uma mensagem com nome, nicho e pedido e abre a conversa no WhatsApp. Nenhum dado fica guardado no site.
+O GitHub Pages atualiza o site sozinho em 1 ou 2 minutos.
